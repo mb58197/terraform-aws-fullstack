@@ -150,7 +150,7 @@ resource "aws_lb_listener_rule" "api_rule" {
 
   condition {
     path_pattern {
-      values = ["/api/*", "/submit*"]
+      values = ["/submit*", "/health*"]
     }
   }
 }
@@ -167,7 +167,7 @@ resource "aws_iam_role" "ecs_task_execution_role" {
     Statement = [{
       Action    = "sts:AssumeRole"
       Effect    = "Allow"
-      Principal = { Service = "https://amazonaws.com" }
+      Principal = { Service = "ecs-tasks.amazonaws.com" }
     }]
   })
 }
